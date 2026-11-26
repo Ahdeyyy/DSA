@@ -102,7 +102,10 @@ list_delete :: proc(l: ^LinkedList($T), pos: int) {
 	// case 1: deleting the head
 	//
 	if pos == 0 {
+		temp := l.head
 		l.head = l.head.next
+		free(l.head)
+		return
 	}
 	// case 2: elements within the list
 	//
@@ -115,6 +118,8 @@ list_delete :: proc(l: ^LinkedList($T), pos: int) {
 	n := list_get_at(l, pos + 1)
 
 	p.next = n
+
+	free(list_get_at(l, pos))
 
 }
 
