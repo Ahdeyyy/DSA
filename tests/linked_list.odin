@@ -27,3 +27,11 @@ linked_list_deletion_test :: proc(t: ^testing.T) {
 	linked_list.list_delete(&list, 1)
 	testing.expect(t, linked_list.list_get_at(&list, 0).data == 1)
 }
+
+@(test)
+linked_list_traversal_test :: proc(t:^testing.T) {
+	list := linked_list.make_list(int)
+	linked_list.list_push(&list, 1)
+	linked_list.list_push(&list, 2)
+	testing.expect(t,linked_list.list_get_at(&list, 1).data == 2)
+}
