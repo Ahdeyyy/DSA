@@ -10,12 +10,12 @@ LinkedList :: struct($T: typeid) {
 	len:  int,
 }
 
-make_list :: proc($T: typeid) -> LinkedList(T) {
+list :: proc($T: typeid) -> LinkedList(T) {
 	list: LinkedList(T)
 	return list
 }
 
-list_get_at :: proc(l: ^LinkedList($T), pos: int) -> ^node.Node(T) {
+get_at :: proc(l: ^LinkedList($T), pos: int) -> ^node.Node(T) {
 	if pos > l.len {
 		return nil
 	}
@@ -32,7 +32,7 @@ list_get_at :: proc(l: ^LinkedList($T), pos: int) -> ^node.Node(T) {
 	return temp
 }
 
-list_push :: proc(l: ^LinkedList($T), data: T) {
+push :: proc(l: ^LinkedList($T), data: T) {
 	if l.head == nil {
 		h := new(node.Node(T))
 		h.data = data
@@ -56,7 +56,7 @@ list_push :: proc(l: ^LinkedList($T), data: T) {
 
 }
 
-list_insert_at :: proc(l: ^LinkedList($T), pos: int, data: T) {
+insert_at :: proc(l: ^LinkedList($T), pos: int, data: T) {
 
 	if pos > l.len + 1 {
 		return
@@ -94,7 +94,7 @@ list_insert_at :: proc(l: ^LinkedList($T), pos: int, data: T) {
 
 // deletes the element at position pos in the list
 // pos must be within the bounds of the list
-list_delete :: proc(l: ^LinkedList($T), pos: int) {
+delete_at :: proc(l: ^LinkedList($T), pos: int) {
 	if pos > l.len {
 		return
 	}
