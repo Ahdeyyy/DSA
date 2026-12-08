@@ -7,10 +7,15 @@ Node :: struct($T: typeid) {
 	next: ^Node(T),
 }
 
-make_node :: proc(data: $T) -> Node(T) {
-	node: Node(T)
-	node.data = data
-	return node
+
+node :: proc(data: $T) -> ^Node(T) {
+	n := new(Node(T))
+	n.data = data
+	return n
+}
+
+remove :: proc(node: ^Node) {
+	free(node)
 }
 
 print_node :: proc(node: Node($T)) {
