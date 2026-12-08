@@ -2,7 +2,6 @@ package linked_list
 
 import "../node"
 import "core:fmt"
-import "core:thread"
 
 
 LinkedList :: struct($T: typeid) {
@@ -34,8 +33,7 @@ get_at :: proc(l: ^LinkedList($T), pos: int) -> ^node.Node(T) {
 
 push :: proc(l: ^LinkedList($T), data: T) {
 	if l.head == nil {
-		h := new(node.Node(T))
-		h.data = data
+		h := node.node(data)
 		l.head = h
 		return
 	}
@@ -44,8 +42,7 @@ push :: proc(l: ^LinkedList($T), data: T) {
 
 	for {
 		if temp.next == nil {
-			n := new(node.Node(T))
-			n.data = data
+			n := node.node(data)
 			temp.next = n
 			break
 		}
@@ -63,9 +60,8 @@ insert_at :: proc(l: ^LinkedList($T), pos: int, data: T) {
 	}
 	// case 1: inserting at the head
 	// create a new node point it's next to the previous thread
-	//
-	h := new(node.Node(T))
-	h.data = data
+	
+	h := node.node(data)
 	if pos == 0 {
 		h.next = l.head
 		l.head = h
@@ -76,15 +72,14 @@ insert_at :: proc(l: ^LinkedList($T), pos: int, data: T) {
 	// create a new node, store the prev element at tha pos in a temp var,
 	// point the next of the preceeding node to the new node at that position
 	// point the next of the new node to the successor of the previous node
-	//
-	//
-	prec_node := list_get_at(l, pos - 1)
+	
+	prec_node := get_at(l, pos - 1)
 
 	if prec_node == nil {
 		return
 	}
 
-	succ_node := list_get_at(l, pos)
+	succ_node := get_at(l, pos)
 
 
 	prec_node.next = h
@@ -109,17 +104,17 @@ delete_at :: proc(l: ^LinkedList($T), pos: int) {
 	}
 	// case 2: elements within the list
 	//
-	p := list_get_at(l, pos - 1)
+	p := get_at(l, pos - 1)
 
 	if p == nil {
 		return
 	}
 
-	n := list_get_at(l, pos + 1)
+	n := get_at(l, pos + 1)
 
 	p.next = n
 
-	free(list_get_at(l, pos))
+	free(get_at(l, pos))
 
 }
 
